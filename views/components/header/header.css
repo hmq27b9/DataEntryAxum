@@ -1,0 +1,44 @@
+/* views/components/header/header.css */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #000;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+.left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.brand {
+  color: #000;
+  text-decoration: none;
+  font-weight: 500;
+}
+.nav {
+  display: flex;
+  gap: 1.25rem;
+}
+.nav-link {
+  color: #000;
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.nav-link.active {
+  opacity: 1;
+}
+.logout {
+  background: transparent;
+  border: 1px solid #000;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}

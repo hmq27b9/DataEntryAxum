@@ -1,0 +1,50 @@
+
+[package]
+name = "data-entry-app"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94.1"
+
+[[bin]]
+name = "data-entry-app"
+path = "main.rs"
+
+[dependencies]
+
+# Async Runtime
+axum = "0.8"
+tokio = { version = "~1.53", features = ["full"] }
+tower-http = { version = "0.7", features = ["fs"] }
+futures-util = "0.3"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# PostgreSQL
+sqlx = { version = "0.9", features = [
+    "runtime-tokio",
+    "tls-rustls-ring-webpki",
+    "postgres",
+    "uuid",
+    "chrono",
+    "macros",
+    "migrate"
+] }
+
+# MongoDB
+mongodb = { version = "3.11", features = ["bson-3"] }
+
+# UUID and DateTime
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# Authentication and Security
+jsonwebtoken = { version = "12", features = ["aws_lc_rs"] }
+argon2 = "0.6"
+
+# Encoding
+base64 = "0.23"
+
+# Environment Variables
+dotenvy = "0.15"
