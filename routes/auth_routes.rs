@@ -5,6 +5,27 @@ use axum::{
     routing::{get, post},
     Router,
 };
+use axum::{
+    http::StatusCode,
+    response::{Html, IntoResponse, Response},
+};
+use std::path::PathBuf;
+
+fn read_view(rel: &str) -> Response {
+    let path = PathBuf::from("views").join(rel);
+    match std::fs::read_to_string(&path) {
+        Ok(html) => Html(html).into_response(),
+        Err(_) => (StatusCode::NOT_FOUND, "view not found").into_response(),
+    }
+}
+
+pub async fn login_page() -> Response {
+    read_view("starterPages/login.html")
+}
+
+pub async fn dashboard_page() -> Response {
+    read_view("starterPages/dashboard.html")
+}
 
 pub fn router() -> Router<AppState> {
     Router::new()

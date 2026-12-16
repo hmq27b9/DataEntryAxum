@@ -31,10 +31,10 @@ async fn main() {
         .route_layer(middleware::from_fn(require_auth));
 
     let app = Router::new()
-        .route("/login", get(routes::pages_routes::login_page))
-        .route("/dashboard", get(routes::pages_routes::dashboard_page))
-        .route("/data-entry-postgres", get(routes::pages_routes::postgres_page))
-        .route("/data-entry-mongo", get(routes::pages_routes::mongo_page))
+        .route("/login", get(routes::auth_routes::login_page))
+        .route("/dashboard", get(routes::auth_routes::dashboard_page))
+        .route("/data-entry-postgres", get(routes::data_entry_postgres_routes::postgres_page))
+        .route("/data-entry-mongo", get(routes::data_entry_mongo_routes::mongo_page))
         .merge(routes::auth_routes::router())
         .merge(protected)
         .nest_service("/views", ServeDir::new("views"))
