@@ -37,7 +37,7 @@ async fn main() {
         .route("/data-entry-mongo", get(routes::data_entry_mongo_routes::mongo_page))
         .merge(routes::auth_routes::router())
         .merge(protected)
-        .nest_service("/views", ServeDir::new("views"))
+        .nest_service("/viewsWebVanilla", ServeDir::new("viewsWebVanilla"))
         .with_state(state);
 
     let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();

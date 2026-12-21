@@ -12,7 +12,7 @@ use axum::{
 use std::path::PathBuf;
 
 fn read_view(rel: &str) -> Response {
-    let path = PathBuf::from("views").join(rel);
+    let path = PathBuf::from("viewsWebVanilla").join(rel);
     match std::fs::read_to_string(&path) {
         Ok(html) => Html(html).into_response(),
         Err(_) => (StatusCode::NOT_FOUND, "view not found").into_response(),

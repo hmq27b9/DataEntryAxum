@@ -1,0 +1,41 @@
+<!-- viewsWebVanilla/starterPages/login.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login</title>
+    <link rel="stylesheet" href="/viewsWebVanilla/starterPages/login.css" />
+  </head>
+  <body>
+    <main class="main">
+      <form class="form" id="loginForm">
+        <h1 class="title">Sign in</h1>
+        <label class="label"
+          >email
+          <input
+            class="input"
+            type="email"
+            name="email"
+            required
+            autocomplete="username"
+          />
+        </label>
+        <label class="label"
+          >password
+          <input
+            class="input"
+            type="password"
+            name="password"
+            required
+            autocomplete="current-password"
+          />
+        </label>
+        <p class="error" id="loginError" style="display: none"></p>
+        <button class="button" type="submit" id="loginBtn">continue</button>
+      </form>
+    </main>
+
+    <script src="/viewsWebVanilla/starterPages/login.js"></script>
+  </body>
+</html>

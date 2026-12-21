@@ -1,8 +1,8 @@
-// views/components/header/headerLoader.js
+// viewsWebVanilla/components/header/headerLoader.js
 //
 // Usage in any page:
 //   <div id="header-slot"></div>
-//   <script src="/views/components/header/headerLoader.js"></script>
+//   <script src="/viewsWebVanilla/components/header/headerLoader.js"></script>
 //
 // The loader replaces #header-slot with header.html, injects header.css once,
 // highlights the current nav link, and wires the logout button.
@@ -14,7 +14,7 @@
     return;
   }
 
-  const base = "/views/components/header";
+  const base = "/viewsWebVanilla/components/header";
 
   // 1. Inject the stylesheet once (if not already present).
   if (!document.querySelector(`link[data-header-css]`)) {

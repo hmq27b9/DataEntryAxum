@@ -1,0 +1,57 @@
+<!-- viewsWebVanilla/dataEntryMongoPages/dataEntryMongo.html -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MongoDB Data Entry</title>
+    <link
+      rel="stylesheet"
+      href="/viewsWebVanilla/dataEntryMongoPages/dataEntryMongo.css"
+    />
+  </head>
+  <body>
+    <div id="header-slot"></div>
+
+    <main class="main">
+      <div class="toolbar">
+        <div>
+          <p class="kicker">data entry</p>
+          <h1 class="title">MongoDB</h1>
+        </div>
+        <div class="actions">
+          <button class="button" id="addRowBtn">+ row</button>
+          <button class="button button-primary" id="saveAllBtn" disabled>
+            save
+          </button>
+        </div>
+      </div>
+
+      <p class="error" id="errorBox" style="display: none"></p>
+
+      <div class="sheet-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="th th-row-num">#</th>
+              <th class="th th-id">id</th>
+              <th class="th">field_a <span class="req">*</span></th>
+              <th class="th">field_b <span class="req">*</span></th>
+              <th class="th">field_c</th>
+              <th class="th th-action"></th>
+            </tr>
+          </thead>
+          <tbody id="gridBody"></tbody>
+        </table>
+      </div>
+
+      <p class="hint">
+        enter to move right · tab / shift+tab to navigate · esc to blur · blur
+        saves
+      </p>
+    </main>
+
+    <script src="/viewsWebVanilla/components/header/headerLoader.js"></script>
+    <script src="/viewsWebVanilla/dataEntryMongoPages/dataEntryMongo.js"></script>
+  </body>
+</html>
